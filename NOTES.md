@@ -36,6 +36,14 @@ With the Gemini API backend and expired application default credentials, the web
 
 `results/20261204T191902Z` in multi-agent-loop-evals, 60 s: researcher 4 of 4, judge 9 of 10, content builder 4 of 4. The judge's miss is `pass_coffee` again (labeled pass, judged fail), so across the three runs of that case it has judged fail twice and pass once. `make evals` exits non-zero on any failed case.
 
+### `make evals-judge`
+
+`results/20261204T214403Z` in multi-agent-loop-evals, 16.3 s wall clock (`time`), Gemini API: judge 10 of 10, `pass_coffee` judged pass. Across the four runs of that case it has now judged fail twice and pass twice, so a live judge run can end 10 of 10 or 9 of 10.
+
+### `make auth`
+
+`scripts/auth_check.sh` against the services already deployed in `aisprint-491218` (the `GOOGLE_CLOUD_PROJECT` in this shell), us-central1: each agent card with no credentials returned 403 for researcher, judge, content-builder and orchestrator, and the public `course-creator` home page returned 200. The same four agents are also deployed in `comglitn` (gcloud's default project). With a user ID token from `gcloud auth print-identity-token`, the agents returned 401 (`The access token could not be verified`), so the check shows the authenticated path through the web app, whose service account calls the agents, rather than with a personal token.
+
 ### Not run
 
-`make deploy` (creates Cloud Run services; needs a go-ahead). The Cloud Shell path in the README.
+`make deploy` from this repo (creates Cloud Run services; needs a go-ahead); `make auth` used the services already deployed. The Cloud Shell path in the README.

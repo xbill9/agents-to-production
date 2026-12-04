@@ -36,6 +36,8 @@ make install
 make demo             # Gemini API, key from ~/gemini.key (or GOOGLE_API_KEY)
 make ask              # sends the demo prompt and counts what streams back
 make evals            # ADK evalsets
+make evals-judge      # the judge only, about 16 s
+make auth             # deployed agents: 403 with no credentials, web app 200
 make stop
 ```
 

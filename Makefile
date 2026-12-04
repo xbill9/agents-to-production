@@ -18,7 +18,7 @@ LOG      ?= $(or $(TMPDIR),/tmp)/agents-to-production-demo.log
 PORTS    := 8000/tcp 8001/tcp 8002/tcp 8003/tcp 8004/tcp
 PROMPT   ?= Create a short course on how Google's Agent2Agent (A2A) protocol lets AI agents talk to each other
 
-.PHONY: all help rigs install lint test check demo ask stop evals trace deploy clean
+.PHONY: all help rigs install lint test check demo ask stop evals evals-judge auth trace deploy clean
 
 all: help
 
@@ -32,6 +32,8 @@ help:
 	@echo "make ask       send PROMPT to the running demo and count what comes back"
 	@echo "make stop      stop everything on ports 8000-8004"
 	@echo "make evals     run the ADK evalsets for researcher, judge and content builder"
+	@echo "make evals-judge  run the judge's evalset only (10 labeled cases)"
+	@echo "make auth      deployed agents: card with no token (expect 403), with ID token (200)"
 	@echo "make trace     print the Cloud Trace link and filter for the web app's requests"
 	@echo "make deploy    deploy the A2UI rig to Cloud Run (gcloud project)"
 	@echo "make clean     remove caches"
@@ -80,6 +82,13 @@ stop:
 
 evals:
 	$(MAKE) -C $(EVALS) eval BACKEND=$(BACKEND)
+
+evals-judge:
+	$(MAKE) -C $(EVALS) eval-judge BACKEND=$(BACKEND)
+
+# Read-only: GETs each deployed agent's card without and with an ID token.
+auth:
+	@scripts/auth_check.sh
 
 trace:
 	@p=$${GOOGLE_CLOUD_PROJECT:-$$(gcloud config get-value project 2>/dev/null)}; \
