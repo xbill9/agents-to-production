@@ -10,6 +10,8 @@ One system, three views of it:
 | [multi-agent-loop-a2ui](https://github.com/xbill9/multi-agent-loop-a2ui) | The same agents with an A2UI front end: the content builder sends the course as A2UI over A2A, and the page shows live progress, judge verdicts and the course. |
 | [multi-agent-loop-evals](https://github.com/xbill9/multi-agent-loop-evals) | ADK evalsets for each remote agent. [Measured results](https://github.com/xbill9/multi-agent-loop-evals/blob/main/NOTES.md) |
 
+Slides: [Agents to Production](https://docs.google.com/presentation/d/1JLdsZpfGm63xo0ehldZo634ZJWwWHAW4Md-340GznLI/edit) (GDE 2026 template).
+
 This repo holds no agent code. `make rigs` clones the three rigs next to it, and the make targets drive them. The timed demo script is [RUNBOOK.md](RUNBOOK.md); measurements are in [NOTES.md](NOTES.md).
 
 ## Run it in Cloud Shell
